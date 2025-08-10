@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Текущий заказ — оператор</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="order">
+  <div id="app" class="light">
+    <header class="topbar">
+      <div class="shift-wrap">
+        <label class="shift-pill">
+          <input id="shiftToggle" type="checkbox" />
+          <span class="slider"></span>
+          <span class="labels"><b>Дневная</b><b>Ночная</b></span>
+        </label>
+        <div class="meta">
+          <span id="today"></span>
+          <span id="operatorName"></span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnSync" class="btn ghost">Синхронизировать</button>
+      </div>
+    </header>
+
+    <main id="views">
+      <section id="view-current" class="view active">
+        <div class="panel-header sticky">
+          <h1>Текущий заказ</h1>
+          <div id="orderHeader" class="order-header"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table compact" id="detailsTable" aria-label="Детали заказа">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Размеры</th>
+                <th>План</th>
+                <th>Спеки (фрез/прис/окл/кром)</th>
+                <th>Статус</th>
+                <th class="col-actions">Действия</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <a href="index.html" class="btn primary">← К списку заказов</a>
+      <div class="spacer"></div>
+      <div id="saving" class="saving hidden"><span class="hourglass">⏳</span> Сохранение…</div>
+      <button id="btnPrev" class="btn">Предыдущий заказ</button>
+      <button id="btnNext" class="btn">Следующий заказ</button>
+      <button id="btnSave" class="btn">Сохранить</button>
+      <button id="btnSubmit" class="btn success">Отправить статус</button>
+    </footer>
+  </div>
+
+  <div id="modal-root"></div>
+
+  <script src="demo-data.js"></script>
+  <script src="popups.js"></script>
+  <script src="table.js"></script>
+  <script src="filters.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Список заказов — оператор</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="orders">
+  <div id="app" class="light">
+    <header class="topbar">
+      <button id="burger" class="icon-btn" title="Меню" aria-label="Меню">☰</button>
+      <div class="shift-wrap">
+        <label class="shift-pill">
+          <input id="shiftToggle" type="checkbox" />
+          <span class="slider"></span>
+          <span class="labels"><b>Дневная</b><b>Ночная</b></span>
+        </label>
+        <div class="meta">
+          <span id="today"></span>
+          <span id="operatorName"></span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnSync" class="btn ghost">Синхронизировать</button>
+      </div>
+    </header>
+
+    <nav id="sidemenu" class="sidemenu hidden">
+      <button class="close">✕</button>
+      <ul>
+        <li><a href="index.html">Список заказов</a></li>
+      </ul>
+    </nav>
+
+    <main class="container">
+      <section class="panel-header">
+        <h1>Список заказов</h1>
+        <div class="filters-row">
+          <label>Поиск <input id="orderSearch" type="search" placeholder="№ заказа / клиент" /></label>
+          <label>Статус
+            <select id="orderStatus">
+              <option value="all">Все</option>
+              <option value="Принят">Принят</option>
+              <option value="В производстве">В производстве</option>
+              <option value="Готов к выдаче">Готов к выдаче</option>
+              <option value="Выполнен">Выполнен</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <div class="table-wrap">
+        <table class="table hover" id="ordersTable" aria-label="Таблица заказов">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Дата</th>
+              <th>Клиент</th>
+              <th>Менеджер</th>
+              <th>Приор.</th>
+              <th>Статус</th>
+              <th>Выполнено</th>
+              <th>Деталей</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+
+  <script src="demo-data.js"></script>
+  <script src="popups.js"></script>
+  <script src="table.js"></script>
+  <script src="filters.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
